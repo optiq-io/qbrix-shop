@@ -1,2 +1,85 @@
 # qbrix-shop
-A small demo shop for qbrix: a product page, a cart and an order step, with generated traffic
+
+A small demo shop for [qbrix](https://github.com/optiq-io/qbrix): a product page, a cart and an
+order step, with generated traffic.
+
+**It starts unwired.** There is no qbrix code in it. It is an ordinary Next.js app to add qbrix
+to, and the traffic is there so that whatever you change gets visitors.
+
+Nothing is for sale, there are no payments, and orders are kept in memory until the server stops.
+
+## Run the shop
+
+You need Node 22 or later and pnpm.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Open http://localhost:3000.
+
+| Path | What it is |
+| --- | --- |
+| `/` | the product page, with a headline and "Add to cart" |
+| `/cart` | the cart, with "Checkout" |
+| `POST /api/order` | takes `{ "productId", "quantity" }` and confirms the order |
+| `/order/[id]` | the confirmation |
+
+Each browser gets a random `visitor_id` cookie. The cart is kept in the browser.
+
+## Run the traffic
+
+Install the headless browser once:
+
+```bash
+pnpm exec playwright install chromium
+```
+
+For anything longer than a quick look, run the shop as a production build:
+
+```bash
+pnpm build && pnpm start
+```
+
+Then, in another terminal:
+
+```bash
+pnpm traffic --visitors 3000 --rate 1/s
+```
+
+That takes about 50 minutes. `pnpm traffic --help` lists every flag. Ctrl-C stops early and
+still prints the summary.
+
+## What it simulates
+
+Each visitor is a new browser context, so cookies and local storage are never shared. A visitor
+opens the product page and reads the headline. Some add to cart, then open the cart and read the
+checkout button. Some of those order.
+
+How likely each step is depends on the words the visitor saw. Every headline has its own odds of
+an add to cart, and every checkout label its own odds of an order: between half and one and a half
+times the base rate (`--add-rate`, `--order-rate`), derived from the text and `--seed`. The same
+text always gets the same odds, and the shop knows nothing about them. Change a headline and the
+traffic responds to it. The numbers are invented and say nothing about what real people prefer.
+
+At the end the traffic prints what it saw:
+
+- per headline: its add odds, visits, carts and orders
+- per checkout label: its order odds, carts and orders
+
+The traffic finds things by the page's `h1` and by `data-testid` (`add-to-cart`, `added`,
+`checkout`). Keep those when you change the pages.
+
+## Checks
+
+```bash
+pnpm lint
+pnpm test
+pnpm build
+pnpm type-check
+```
+
+## License
+
+[Apache-2.0](LICENSE)
