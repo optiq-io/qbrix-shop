@@ -10,11 +10,11 @@ import { product } from "@/lib/product";
 
 interface CartProps {
   checkoutLabel: string;
-  /** the checkout-label decision, sent with the order so the order credits it */
-  requestId: string | null;
+  /** the decisions this visitor was served here, carried into the order so it credits them */
+  decisions: string | null;
 }
 
-export function Cart({ checkoutLabel, requestId }: CartProps) {
+export function Cart({ checkoutLabel, decisions }: CartProps) {
   const router = useRouter();
   const quantity = useCartQuantity();
   const [placing, setPlacing] = useState(false);
@@ -27,7 +27,7 @@ export function Cart({ checkoutLabel, requestId }: CartProps) {
       const response = await fetch("/api/order", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ productId: product.id, quantity, requestId }),
+        body: JSON.stringify({ productId: product.id, quantity, decisions }),
       });
       if (!response.ok) throw new Error(`order failed with ${response.status}`);
       const { id } = (await response.json()) as { id: string };

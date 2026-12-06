@@ -3,22 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { addToCart } from "@/lib/cart";
+import { trackAddToCart } from "@/lib/qbrix-browser";
 
-export function AddToCart({ requestId }: { requestId: string | null }) {
+export function AddToCart({ decisions }: { decisions: string | null }) {
   const [added, setAdded] = useState(false);
 
   function handleClick() {
     addToCart();
     setAdded(true);
-    if (requestId) {
-      // credits the headline the visitor saw; keepalive lets it finish if they leave
-      void fetch("/api/cart/added", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ requestId }),
-        keepalive: true,
-      }).catch(() => {});
-    }
+    trackAddToCart(decisions);
   }
 
   return (
