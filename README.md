@@ -28,6 +28,19 @@ Open http://localhost:3000.
 
 Each browser gets a random `visitor_id` cookie. The cart is kept in the browser.
 
+## qbrix
+
+Two loops decide what visitors see, keyed by the `visitor_id` cookie:
+
+| Loop | Decides | Learns from |
+| --- | --- | --- |
+| `product-headline` | the product page's `h1` | `add_to_cart`, sent by `POST /api/cart/added` |
+| `checkout-label` | the cart's checkout button | `order_placed`, sent by `POST /api/order` |
+
+Copy `.env.example` to `.env.local` and set `QBRIX_API_KEY` and `QBRIX_BASE_URL`. Without a key,
+or when qbrix doesn't answer within 300 ms, each loop shows its current text and learns nothing.
+The key stays on the server: the browser only carries the signed `requestId` of each decision.
+
 ## Run the traffic
 
 Install the headless browser once:
