@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { addToCart } from "@/lib/cart";
+import { trackAddToCart } from "@/lib/qbrix-browser";
 
-export function AddToCart() {
+export function AddToCart({ decisions }: { decisions: string | null }) {
   const [added, setAdded] = useState(false);
 
   function handleClick() {
     addToCart();
     setAdded(true);
+    trackAddToCart(decisions);
   }
 
   return (

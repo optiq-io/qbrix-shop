@@ -23,10 +23,26 @@ Open http://localhost:3000.
 | --- | --- |
 | `/` | the product page, with a headline and "Add to cart" |
 | `/cart` | the cart, with "Checkout" |
-| `POST /api/order` | takes `{ "productId", "quantity" }` and confirms the order |
+| `POST /api/order` | takes `{ "productId", "quantity", "decisions"? }` and confirms the order |
 | `/order/[id]` | the confirmation |
 
 Each browser gets a random `visitor_id` cookie. The cart is kept in the browser.
+
+## qbrix
+
+Two loops decide what visitors see, keyed by the `visitor_id` cookie. The server calls `select`
+when it renders a page and hands the page the decision's signed token. Results come back as
+`track` events carrying that token:
+
+| Loop | Decides | Learns from | Tracked from |
+| --- | --- | --- | --- |
+| `product-headline` | the product page's `h1` | `add_to_cart` | the browser, on Add to cart |
+| `checkout-label` | the cart's checkout button | `order_placed` | `POST /api/order`, with the token the cart sends |
+
+Copy `.env.example` to `.env.local` and fill in the keys. The server key is used for `select` and
+orders. The `NEXT_PUBLIC_` key is readable in the page and only tracks adds to cart: an order is
+credited only once the server has accepted it. Without keys, or when qbrix doesn't answer within 300 ms, each
+loop shows its current text and learns nothing. Nothing is kept in the visitor's storage.
 
 ## Run the traffic
 

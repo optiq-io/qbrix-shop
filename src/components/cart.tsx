@@ -8,7 +8,13 @@ import { useCartQuantity } from "@/lib/cart";
 import { formatPrice } from "@/lib/product";
 import { product } from "@/lib/product";
 
-export function Cart() {
+interface CartProps {
+  checkoutLabel: string;
+  /** the decisions this visitor was served here, carried into the order so it credits them */
+  decisions: string | null;
+}
+
+export function Cart({ checkoutLabel, decisions }: CartProps) {
   const router = useRouter();
   const quantity = useCartQuantity();
   const [placing, setPlacing] = useState(false);
@@ -21,7 +27,7 @@ export function Cart() {
       const response = await fetch("/api/order", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ productId: product.id, quantity }),
+        body: JSON.stringify({ productId: product.id, quantity, decisions }),
       });
       if (!response.ok) throw new Error(`order failed with ${response.status}`);
       const { id } = (await response.json()) as { id: string };
@@ -63,7 +69,7 @@ export function Cart() {
         disabled={placing}
         className="rounded-full bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-700 disabled:opacity-50"
       >
-        Checkout
+        {checkoutLabel}
       </button>
       {failed && (
         <p role="alert" className="text-red-700">
