@@ -1,0 +1,20 @@
+# paths whose changes a maintainer reviews before they merge. a pr touching any
+# of them is labelled `needs-review` and never merges on its own; every other pr
+# is labelled `auto`. read by bin/review-lane from the base branch, so a pr cannot
+# take its own paths off this list.
+#
+# one pattern per line, relative to the repo root. a trailing / matches
+# everything under that directory; otherwise * and ? are shell globs, and *
+# crosses directories.
+
+# what runs on the server and what it is allowed to reach
+src/middleware.ts
+src/app/api/
+src/lib/qbrix.ts
+.env.example
+
+# how it builds
+package.json
+pnpm-lock.yaml
+next.config.ts
+.github/
