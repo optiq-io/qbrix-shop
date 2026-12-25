@@ -6,7 +6,7 @@ order step, with generated traffic.
 **It starts unwired.** There is no qbrix code in it. It is an ordinary Next.js app to add qbrix
 to, and the traffic is there so that whatever you change gets visitors.
 
-Nothing is for sale, there are no payments, and orders are kept in memory until the server stops.
+Nothing is for sale, there are no payments, and we keep orders in memory, so they're gone when you stop the server.
 
 ## Run the shop
 
@@ -26,7 +26,7 @@ Open http://localhost:3000.
 | `POST /api/order` | takes `{ "productId", "quantity", "decisions"? }` and confirms the order |
 | `/order/[id]` | the confirmation |
 
-Each browser gets a random `visitor_id` cookie. The cart is kept in the browser.
+Each browser gets a random `visitor_id` cookie. The browser keeps the cart.
 
 ## qbrix
 
@@ -42,7 +42,7 @@ when it renders a page and hands the page the decision's signed token. Results c
 Copy `.env.example` to `.env.local` and fill in the keys. The server key is used for `select` and
 orders. The `NEXT_PUBLIC_` key is readable in the page and only tracks adds to cart: an order is
 credited only once the server has accepted it. Without keys, or when qbrix doesn't answer within 300 ms, each
-loop shows its current text and learns nothing. Nothing is kept in the visitor's storage.
+loop shows its current text and learns nothing. The shop keeps nothing in the visitor's storage.
 
 ## Run the traffic
 
@@ -69,7 +69,7 @@ still prints the summary.
 
 ## What it simulates
 
-Each visitor is a new browser context, so cookies and local storage are never shared. A visitor
+Each visitor is a new browser context, so visitors never share cookies or local storage. A visitor
 opens the product page and reads the headline. Some add to cart, then open the cart and read the
 checkout button. Some of those order.
 
