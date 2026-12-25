@@ -42,7 +42,7 @@ when it renders a page and hands the page the decision's signed token. Results c
 Copy `.env.example` to `.env.local` and fill in the keys. The server key is used for `select` and
 orders. The `NEXT_PUBLIC_` key is readable in the page and only tracks adds to cart: an order is
 credited only once the server has accepted it. Without keys, or when qbrix doesn't answer within 300 ms, each
-loop shows its current text and learns nothing. The shop keeps nothing in the visitor's storage.
+loop shows its current text and learns nothing. qbrix stores nothing in the visitor's browser.
 
 ## Run the traffic
 
