@@ -1,8 +1,3 @@
----
-paths:
-  - "README.md"
----
-
 ## Writing
 
 Docs, READMEs, release notes, changelog lines, pull request text and page copy
